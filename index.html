@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nuestra página 💞</title>
+  <style>
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:system-ui,Roboto,Arial;
+      background:#0b0b0b;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      text-align:center;
+    }
+    .photo{
+      max-width:90%;
+      width:480px;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 8px 30px rgba(0,0,0,0.7);
+      margin-bottom:20px;
+      border:2px solid rgba(255,255,255,0.1);
+    }
+    .photo img{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+    .controls{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:center;
+      margin-top:10px;
+    }
+    .btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.3);
+      padding:10px 16px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      color:#fff;
+      transition:0.2s;
+    }
+    .btn:hover{
+      background:rgba(255,255,255,0.1);
+    }
+    label{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    input[type=range]{width:100px}
+    footer{margin-top:20px;font-size:13px;opacity:0.7}
+  </style>
+</head>
+<body>
+  <div class="photo">
+    <img src="nuestra.jpg" alt="Nuestra foto" />
+  </div>
+
+  <div class="controls">
+    <button id="playBtn" class="btn">▶︎ Reproducir</button>
+    <button id="pauseBtn" class="btn">⏸ Pausar</button>
+    <label class="btn">Vol <input id="vol" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+  </div>
+
+  <audio id="bgAudio" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <footer>Hecho con amor 💖 — Si no suena solo, tocá “Reproducir”.</footer>
+
+  <script>
+    const audio = document.getElementById('bgAudio');
+    const playBtn = document.getElementById('playBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const vol = document.getElementById('vol');
+    audio.volume = parseFloat(vol.value);
+
+    playBtn.addEventListener('click', async ()=>{try{await audio.play();}catch(e){}});
+    pauseBtn.addEventListener('click', ()=>audio.pause());
+    vol.addEventListener('input', ()=>audio.volume = parseFloat(vol.value));
+
+    window.addEventListener('load', ()=>{const p = audio.play(); if(p!==undefined){p.catch(()=>{});}});
+  </script>
+</body>
+</html>
